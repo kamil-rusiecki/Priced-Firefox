@@ -11,7 +11,7 @@ Decyzje użytkownika:
 - Podejście: **A + menu** — automatyczny dymek przy zaznaczeniu + pozycja w menu kontekstowym z wynikiem + ustawienie do wyłączenia automatycznego dymka.
 - ID wtyczki: **losowy UUID**.
 
-Stan wyjściowy: `/Users/kamil/Documents/GIT/Priced-Firefox` jest pusty, bez gita. Na maszynie: Firefox 161, Homebrew; **brak Node.js**.
+Stan wyjściowy: katalog projektu jest pusty, bez gita. Na maszynie: Firefox 161, Homebrew; **brak Node.js**.
 
 ## Cele / poza zakresem / anty-cele
 
