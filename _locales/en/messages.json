@@ -1,0 +1,145 @@
+{
+  "extName": {
+    "message": "Priced — price converter"
+  },
+  "extDescription": {
+    "message": "Select a price on any page to see it in your currency. Exchange rates from the National Bank of Poland (NBP)."
+  },
+  "popupLabel": {
+    "message": "Price conversion"
+  },
+  "popupCopy": {
+    "message": "Copy the converted amount"
+  },
+  "popupCopied": {
+    "message": "Copied"
+  },
+  "popupChangeCurrency": {
+    "message": "Change the currency of the selected price"
+  },
+  "rateSource": {
+    "message": "NBP $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "27.11.2026"
+      }
+    }
+  },
+  "popupWeekly": {
+    "message": "weekly rate"
+  },
+  "popupStale": {
+    "message": "cached rate"
+  },
+  "popupNoRates": {
+    "message": "Exchange rates unavailable. Check your connection."
+  },
+  "popupSuggested": {
+    "message": "Likely currencies"
+  },
+  "popupAllCurrencies": {
+    "message": "All currencies"
+  },
+  "menuPlaceholder": {
+    "message": "Convert price"
+  },
+  "menuLoading": {
+    "message": "Fetching exchange rates…"
+  },
+  "menuTitle": {
+    "message": "≈ $RESULT$ ($SOURCE$)",
+    "placeholders": {
+      "result": {
+        "content": "$1",
+        "example": "203,77 zł"
+      },
+      "source": {
+        "content": "$2",
+        "example": "50,00 USD"
+      }
+    }
+  },
+  "menuNoRates": {
+    "message": "Priced: exchange rates unavailable"
+  },
+  "optionsTitle": {
+    "message": "Priced settings"
+  },
+  "optTarget": {
+    "message": "Convert prices to"
+  },
+  "optBehaviour": {
+    "message": "When I select a price"
+  },
+  "optAutoPopup": {
+    "message": "Show a bubble with the converted price"
+  },
+  "optContextMenu": {
+    "message": "Show the converted price in the right-click menu"
+  },
+  "optOverridesTitle": {
+    "message": "Currencies remembered for sites"
+  },
+  "optOverridesEmpty": {
+    "message": "Nothing yet. When you change the currency of an ambiguous sign such as $ or kr in the bubble, Priced remembers your choice for that site."
+  },
+  "optRemove": {
+    "message": "Remove"
+  },
+  "optRatesTitle": {
+    "message": "Exchange rates"
+  },
+  "optRatesInfo": {
+    "message": "Mid rates of the National Bank of Poland. Daily table A: $A$. Weekly table B: $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1",
+        "example": "27.11.2026"
+      },
+      "b": {
+        "content": "$2",
+        "example": "25.11.2026"
+      }
+    }
+  },
+  "optRatesNone": {
+    "message": "Rates have not been downloaded yet."
+  },
+  "optLastChecked": {
+    "message": "Last downloaded: $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "28.11.2026, 14:05"
+      }
+    }
+  },
+  "optRefresh": {
+    "message": "Refresh now"
+  },
+  "optRefreshing": {
+    "message": "Downloading…"
+  },
+  "optRefreshFailed": {
+    "message": "Couldn't download the rates. Check your connection."
+  },
+  "optRefreshDone": {
+    "message": "Rates are up to date."
+  },
+  "optPermTitle": {
+    "message": "Priced can't read pages"
+  },
+  "optPermText": {
+    "message": "Access to websites has been turned off, so neither the bubble nor the menu entry can see what you select."
+  },
+  "optPermButton": {
+    "message": "Allow access to websites"
+  },
+  "optPrivacyTitle": {
+    "message": "Privacy"
+  },
+  "optPrivacyText": {
+    "message": "Selected text and page addresses never leave your browser. The only network requests go to api.nbp.pl to download exchange rates."
+  }
+}

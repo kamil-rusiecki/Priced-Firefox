@@ -1,0 +1,145 @@
+{
+  "extName": {
+    "message": "Priced — przelicznik cen"
+  },
+  "extDescription": {
+    "message": "Zaznacz cenę na dowolnej stronie, aby zobaczyć ją w swojej walucie. Kursy z Narodowego Banku Polskiego (NBP)."
+  },
+  "popupLabel": {
+    "message": "Przeliczenie ceny"
+  },
+  "popupCopy": {
+    "message": "Kopiuj przeliczoną kwotę"
+  },
+  "popupCopied": {
+    "message": "Skopiowano"
+  },
+  "popupChangeCurrency": {
+    "message": "Zmień walutę zaznaczonej ceny"
+  },
+  "rateSource": {
+    "message": "NBP $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "27.11.2026"
+      }
+    }
+  },
+  "popupWeekly": {
+    "message": "kurs tygodniowy"
+  },
+  "popupStale": {
+    "message": "kurs z pamięci"
+  },
+  "popupNoRates": {
+    "message": "Brak kursów walut. Sprawdź połączenie z internetem."
+  },
+  "popupSuggested": {
+    "message": "Prawdopodobne waluty"
+  },
+  "popupAllCurrencies": {
+    "message": "Wszystkie waluty"
+  },
+  "menuPlaceholder": {
+    "message": "Przelicz cenę"
+  },
+  "menuLoading": {
+    "message": "Pobieranie kursów…"
+  },
+  "menuTitle": {
+    "message": "≈ $RESULT$ ($SOURCE$)",
+    "placeholders": {
+      "result": {
+        "content": "$1",
+        "example": "203,77 zł"
+      },
+      "source": {
+        "content": "$2",
+        "example": "50,00 USD"
+      }
+    }
+  },
+  "menuNoRates": {
+    "message": "Priced: brak kursów walut"
+  },
+  "optionsTitle": {
+    "message": "Ustawienia Priced"
+  },
+  "optTarget": {
+    "message": "Przeliczaj ceny na"
+  },
+  "optBehaviour": {
+    "message": "Gdy zaznaczę cenę"
+  },
+  "optAutoPopup": {
+    "message": "Pokaż dymek z przeliczoną ceną"
+  },
+  "optContextMenu": {
+    "message": "Pokaż przeliczoną cenę w menu pod prawym przyciskiem"
+  },
+  "optOverridesTitle": {
+    "message": "Waluty zapamiętane dla stron"
+  },
+  "optOverridesEmpty": {
+    "message": "Na razie nic. Gdy w dymku zmienisz walutę niejednoznacznego znaku, np. $ albo kr, Priced zapamięta wybór dla tej strony."
+  },
+  "optRemove": {
+    "message": "Usuń"
+  },
+  "optRatesTitle": {
+    "message": "Kursy walut"
+  },
+  "optRatesInfo": {
+    "message": "Kursy średnie Narodowego Banku Polskiego. Tabela A (codzienna): $A$. Tabela B (tygodniowa): $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1",
+        "example": "27.11.2026"
+      },
+      "b": {
+        "content": "$2",
+        "example": "25.11.2026"
+      }
+    }
+  },
+  "optRatesNone": {
+    "message": "Kursy nie zostały jeszcze pobrane."
+  },
+  "optLastChecked": {
+    "message": "Ostatnio pobrano: $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "28.11.2026, 14:05"
+      }
+    }
+  },
+  "optRefresh": {
+    "message": "Odśwież teraz"
+  },
+  "optRefreshing": {
+    "message": "Pobieranie…"
+  },
+  "optRefreshFailed": {
+    "message": "Nie udało się pobrać kursów. Sprawdź połączenie."
+  },
+  "optRefreshDone": {
+    "message": "Kursy są aktualne."
+  },
+  "optPermTitle": {
+    "message": "Priced nie ma dostępu do stron"
+  },
+  "optPermText": {
+    "message": "Dostęp do stron został wyłączony, więc ani dymek, ani pozycja w menu nie widzą zaznaczonego tekstu."
+  },
+  "optPermButton": {
+    "message": "Zezwól na dostęp do stron"
+  },
+  "optPrivacyTitle": {
+    "message": "Prywatność"
+  },
+  "optPrivacyText": {
+    "message": "Zaznaczony tekst i adresy stron nigdy nie opuszczają przeglądarki. Jedyne połączenia sieciowe to pobieranie kursów z api.nbp.pl."
+  }
+}

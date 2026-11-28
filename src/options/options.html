@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="optionsTitle">Priced</title>
+  <link rel="stylesheet" href="options.css">
+  <script src="../shared/currencies.js"></script>
+  <script src="options.js" defer></script>
+</head>
+<body>
+  <main>
+    <section id="perm" class="warn" hidden>
+      <h2 data-i18n="optPermTitle"></h2>
+      <p data-i18n="optPermText"></p>
+      <button type="button" id="perm-btn" class="primary" data-i18n="optPermButton"></button>
+    </section>
+
+    <section>
+      <label class="field" for="target"><span class="label" data-i18n="optTarget"></span></label>
+      <select id="target"></select>
+    </section>
+
+    <section>
+      <h2 data-i18n="optBehaviour"></h2>
+      <label class="check"><input type="checkbox" id="autoPopup"><span data-i18n="optAutoPopup"></span></label>
+      <label class="check"><input type="checkbox" id="contextMenu"><span data-i18n="optContextMenu"></span></label>
+    </section>
+
+    <section>
+      <h2 data-i18n="optOverridesTitle"></h2>
+      <p id="overrides-empty" class="muted" data-i18n="optOverridesEmpty"></p>
+      <ul id="overrides" class="list"></ul>
+    </section>
+
+    <section>
+      <h2 data-i18n="optRatesTitle"></h2>
+      <p id="rates-info"></p>
+      <p id="rates-checked" class="muted"></p>
+      <div class="row">
+        <button type="button" id="refresh" data-i18n="optRefresh"></button>
+        <span id="refresh-status" class="muted" role="status"></span>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-i18n="optPrivacyTitle"></h2>
+      <p class="muted" data-i18n="optPrivacyText"></p>
+    </section>
+  </main>
+</body>
+</html>

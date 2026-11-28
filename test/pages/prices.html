@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Priced — strona testowa</title>
+  <style>
+    body { font: 17px/1.5 system-ui, sans-serif; margin: 40px auto; max-width: 760px; padding: 0 16px; }
+    .item { margin: 22px 0; }
+    [data-case] { background: #fff6c8; padding: 1px 3px; border-radius: 3px; }
+    .scroller { height: 120px; overflow: auto; border: 1px solid #ccc; padding: 8px; }
+    iframe { width: 100%; height: 140px; border: 1px solid #ccc; }
+    @media (prefers-color-scheme: dark) { body { background: #1c1b22; color: #eee; } [data-case] { background: #4a4420; } }
+  </style>
+  <script src="autoselect.js" defer></script>
+</head>
+<body>
+  <h1>Priced — strona testowa</h1>
+  <p>Zaznacz podświetlony tekst myszą. <code>?autoselect=N</code> zaznacza przypadek N automatycznie.</p>
+
+  <p class="item">1. Słuchawki kosztują <span data-case="1">$49.99</span> w sklepie internetowym.</p>
+  <p class="item">2. Bilet na koncert: <span data-case="2">49,99&nbsp;€</span></p>
+  <p class="item">3. Rower: <span data-case="3">1&nbsp;234,56&nbsp;zł</span> (gdy docelowa waluta to PLN, dymka nie ma).</p>
+  <p class="item">4. Zamówienie: <span data-case="4">USD 1,234.50</span></p>
+  <p class="item">5. Zegarek: <span data-case="5">CHF 1'299.–</span></p>
+  <p class="item">6. Aparat: <span data-case="6">¥12,800</span></p>
+  <p class="item">7. Kawa: <span data-case="7">£5</span></p>
+  <p class="item">8. Telewizor: <span data-case="8">1.299,00 EUR</span></p>
+  <p class="item">9. Książka: <span data-case="9">R$ 59,90</span></p>
+  <p class="item">10. Napiwek: <span data-case="10">100 dolarów</span></p>
+  <p class="item">11. Nie cena: <span data-case="11">wersja v2.5</span></p>
+  <p class="item">12. Nie cena: <span data-case="12">12.05.2026</span></p>
+  <p class="item">13. Tabela B (kurs tygodniowy): <span data-case="13">250 AED</span></p>
+  <p class="item">14. Znak $ na polskiej stronie: <span data-case="14">$20</span></p>
+  <p class="item">15. Cena w zdaniu: <span data-case="15">Cena: 3 x 49,99 zł, dostawa 0 zł</span></p>
+
+  <div class="scroller">
+    <p>16. W przewijanym kontenerze: <span data-case="16">€15</span></p>
+    <p style="height: 300px">…</p>
+  </div>
+
+  <p class="item">17. Ramka z <code>lang="en-CA"</code> (znak $ → CAD):</p>
+  <iframe title="Ramka testowa" data-frame></iframe>
+
+  <p class="item">18. Pole tekstowe (dymka nie ma): <input data-case="18" value="$49.99" size="10"></p>
+  <p style="height: 600px"></p>
+</body>
+</html>

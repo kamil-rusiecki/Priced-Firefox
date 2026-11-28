@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "short_name": "Priced",
+  "description": "__MSG_extDescription__",
+  "version": "1.0.0",
+  "default_locale": "en",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg",
+    "128": "icons/icon.svg"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{05fb0859-4c4b-429f-8920-cb9ed256a7b1}",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "permissions": ["storage", "menus", "clipboardWrite"],
+  "background": {
+    "scripts": [
+      "src/shared/currencies.js",
+      "src/shared/parser.js",
+      "src/shared/format.js",
+      "src/background/rates.js",
+      "src/background/main.js",
+      "src/background/menu.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "all_frames": true,
+      "run_at": "document_idle",
+      "js": [
+        "src/shared/currencies.js",
+        "src/shared/parser.js",
+        "src/shared/format.js",
+        "src/content/popup.js"
+      ]
+    }
+  ],
+  "options_ui": {
+    "page": "src/options/options.html"
+  }
+}

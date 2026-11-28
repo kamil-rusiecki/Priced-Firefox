@@ -1,0 +1,30 @@
+{
+  "name": "priced",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firefox extension: select a price on any page and see it converted to your currency (NBP rates).",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "lint": "web-ext lint",
+    "start": "web-ext run",
+    "build": "web-ext build --overwrite-dest",
+    "e2e": "node test/e2e/bidi.mjs"
+  },
+  "webExt": {
+    "sourceDir": ".",
+    "artifactsDir": "web-ext-artifacts",
+    "ignoreFiles": [
+      "test",
+      "docs",
+      "store",
+      "package.json",
+      "package-lock.json",
+      "README.md",
+      "web-ext-artifacts"
+    ]
+  },
+  "devDependencies": {
+    "web-ext": "^10.8.0"
+  }
+}

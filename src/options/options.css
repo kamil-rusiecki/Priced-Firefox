@@ -1,0 +1,46 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff; --fg: #15141a; --muted: #5b5b66; --border: rgba(0,0,0,.14);
+  --accent: #0b7a63; --accent-fg: #ffffff; --surface: #f6f6f8;
+  --warn-bg: #fff4de; --warn-border: #e8b34a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #23222b; --fg: #fbfbfe; --muted: #bfbfc9; --border: rgba(255,255,255,.16);
+    --accent: #5bd6b4; --accent-fg: #0f1d19; --surface: #2b2a33;
+    --warn-bg: #3d3220; --warn-border: #a37a2c;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+}
+main { max-width: 640px; padding: 16px 16px 24px; }
+section { padding: 14px 0; border-bottom: 1px solid var(--border); }
+section:last-child { border-bottom: 0; }
+h2 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+p { margin: 0 0 8px; }
+.muted { color: var(--muted); }
+.label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 15px; }
+select, button {
+  font: inherit; color: var(--fg); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px;
+}
+select { min-width: 280px; max-width: 100%; }
+button { cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.check { display: flex; gap: 10px; align-items: flex-start; padding: 4px 0; cursor: pointer; }
+.check input { margin: 3px 0 0; accent-color: var(--accent); }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 6px 0; border-top: 1px solid var(--border);
+}
+.list li:first-child { border-top: 0; }
+.list .site { font-weight: 600; overflow-wrap: anywhere; }
+.warn { background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 8px; padding: 12px 14px; margin: 12px 0; }
+[hidden] { display: none !important; }
