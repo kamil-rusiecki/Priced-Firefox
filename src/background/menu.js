@@ -4,7 +4,13 @@
  * Firefox keeps the menu items of an event page and recreates them itself on
  * every browser start, so the item is created only on install and when the
  * setting changes (removeAll() first, so `create` never hits an existing id).
- * The item stays hidden until onShown finds a price in the selection.
+ *
+ * The item must be hidden whenever a menu opens. onShown inserts it with a
+ * single refresh() and hides it again straight away with update() alone:
+ * update() does not touch the open menu, so the user still sees and can click
+ * the entry, but the next menu starts without it. Rebuilding an entry that is
+ * already shown in an open native macOS menu leaves the old copy next to the
+ * new one (two identical lines, only one with the icon).
  */
 (function () {
   'use strict';
@@ -17,17 +23,29 @@
   let nextInstance = 1;
   let lastResult = null;
 
-  async function setupMenu(enabled) {
-    await browser.menus.removeAll();
-    if (!enabled) return;
-    browser.menus.create({
-      id: MENU_ID,
-      title: msg('menuPlaceholder'),
-      contexts: ['selection'],
-      visible: false,
+  // On install the defaults written to storage trigger storage.onChanged
+  // while onInstalled is still setting the menu up: run setups one by one.
+  let setupQueue = Promise.resolve();
+  function setupMenu(enabled) {
+    setupQueue = setupQueue.catch(() => {}).then(async () => {
+      await browser.menus.removeAll();
+      if (!enabled) return;
+      await new Promise((resolve) => {
+        browser.menus.create({
+          id: MENU_ID,
+          title: msg('menuPlaceholder'),
+          contexts: ['selection'],
+          visible: false,
+        }, resolve);
+      });
     });
+    return setupQueue;
   }
   CC.setupMenu = setupMenu;
+
+  function hideItem() {
+    return browser.menus.update(MENU_ID, { visible: false }).catch(() => {});
+  }
 
   function hostnameOf(url) {
     try {
@@ -63,15 +81,8 @@
     return p ? { amount: p.amount, currency: p.currency } : null;
   }
 
-  async function show(instance, props) {
-    if (instance !== lastInstance) return;
-    await browser.menus.update(MENU_ID, props);
-    if (instance !== lastInstance) return;
-    browser.menus.refresh();
-  }
-
   // Menu titles treat "&" as an access-key marker.
-  const menuText = (s) => s.replace(/&/g, '&&');
+  const menuText = (str) => str.replace(/&/g, '&&');
 
   browser.menus.onShown.addListener(async (info, tab) => {
     // menuIds lists only visible items, and ours starts hidden, so the
@@ -86,30 +97,26 @@
       if (!contextMenu) return;
 
       const price = await findPrice(info, tab);
-      if (instance !== lastInstance) return;
-      if (!price) {
-        await show(instance, { visible: false });
-        return;
-      }
+      if (instance !== lastInstance || !price) return;
 
-      if (!(await CC.ratesStore.getCached())) {
-        await show(instance, { visible: true, enabled: false, title: msg('menuLoading') });
-      }
+      // Wait for the result (downloading rates if needed) so the open menu is
+      // rebuilt only once: a "loading…" entry replaced later would duplicate.
       const res = await CC.conversion(price.amount, price.currency);
       if (instance !== lastInstance) return;
 
+      let props;
       if (res.ok) {
         lastResult = res;
-        await show(instance, {
-          visible: true,
-          enabled: true,
-          title: menuText(msg('menuTitle', [res.formatted, res.source])),
-        });
+        props = { enabled: true, title: menuText(msg('menuTitle', [res.formatted, res.source])) };
       } else if (res.error) {
-        await show(instance, { visible: true, enabled: false, title: msg('menuNoRates') });
+        props = { enabled: false, title: msg('menuNoRates') };
       } else {
-        await show(instance, { visible: false });
+        return;
       }
+
+      await browser.menus.update(MENU_ID, Object.assign({ visible: true }, props));
+      if (instance === lastInstance) await browser.menus.refresh();
+      await hideItem();
     } catch (_) {
       // The menu item may have been removed meanwhile (setting switched off).
     }
@@ -117,7 +124,7 @@
 
   browser.menus.onHidden.addListener(() => {
     lastInstance = 0;
-    browser.menus.update(MENU_ID, { visible: false }).catch(() => {});
+    hideItem();
   });
 
   browser.menus.onClicked.addListener((info) => {

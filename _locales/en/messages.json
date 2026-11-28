@@ -44,9 +44,6 @@
   "menuPlaceholder": {
     "message": "Convert price"
   },
-  "menuLoading": {
-    "message": "Fetching exchange rates…"
-  },
   "menuTitle": {
     "message": "≈ $RESULT$ ($SOURCE$)",
     "placeholders": {

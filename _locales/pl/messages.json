@@ -44,9 +44,6 @@
   "menuPlaceholder": {
     "message": "Przelicz cenę"
   },
-  "menuLoading": {
-    "message": "Pobieranie kursów…"
-  },
   "menuTitle": {
     "message": "≈ $RESULT$ ($SOURCE$)",
     "placeholders": {
