@@ -25,12 +25,14 @@ Why access to all websites? Without it the add-on can't see what you select or s
 **Categories:** Shopping
 **Tags:** currency, converter, prices, exchange rates, shopping
 **License:** MIT
+**Homepage:** https://github.com/kamil-rusiecki/Priced-Firefox
+**Support site (bug reports):** https://github.com/kamil-rusiecki/Priced-Firefox/issues
 
 ---
 
 ## Notes for reviewers
 
-- No build step, no minification, no third-party libraries: the submitted files are the source.
+- No build step, no minification, no third-party libraries: the submitted files are the source. Public repository: https://github.com/kamil-rusiecki/Priced-Firefox
 - Network access: `fetch()` to `https://api.nbp.pl/api/exchangerates/tables/{A,B}/?format=json` from the background script only (the API sends `Access-Control-Allow-Origin: *`, so no host permission is requested for it).
 - The content script (`<all_urls>`, all frames) only reads the current selection after a mouse-up, parses it locally (`src/shared/parser.js`) and renders a bubble in a closed shadow root. It does not read or modify page content otherwise.
 - `clipboardWrite` is used for the copy button and the context-menu entry.

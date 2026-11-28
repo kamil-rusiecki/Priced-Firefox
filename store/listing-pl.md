@@ -25,4 +25,6 @@ Dlaczego dostęp do wszystkich stron? Bez niego wtyczka nie widzi, co zaznaczasz
 **Kategorie:** Zakupy; Narzędzia językowe i przeliczniki (jeśli dostępna)
 **Tagi:** waluty, przelicznik, ceny, kursy walut, zakupy, NBP
 **Licencja:** MIT
+**Strona domowa:** https://github.com/kamil-rusiecki/Priced-Firefox
+**Strona wsparcia (zgłoszenia błędów):** https://github.com/kamil-rusiecki/Priced-Firefox/issues
 **Polityka prywatności:** niewymagana (brak zbierania danych), ale można wkleić akapit „Prywatność”.

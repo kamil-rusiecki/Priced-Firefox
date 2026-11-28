@@ -77,6 +77,10 @@ Test uruchamia Firefoksa bez okna przez WebDriver BiDi i instaluje wtyczkę. Nas
 | `src/content/popup.js` | dymek (zamknięty Shadow DOM) |
 | `src/options/` | strona ustawień |
 
+## Zgłoszenia błędów
+
+https://github.com/kamil-rusiecki/Priced-Firefox/issues
+
 ## Licencja
 
 MIT
